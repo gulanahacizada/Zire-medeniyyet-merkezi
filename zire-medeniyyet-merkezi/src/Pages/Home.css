@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+*{
+    box-sizing: border-box !important;
+    /* margin: 0px !important; */
+    padding: 0px !important;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;}
+
+.custom-dots li button:before {
+  font-size: 15px;
+  color: #aaa;
+  transition: transform 0.2s ease;
+  transform: scale(1.5);
+}
+
+.custom-dots li:hover button:before {
+  transform: scale(2.5);
+  color: #555;
+}
+
+.home-container {
+    margin-top: 20px;
+  padding: 20px;
+  font-family: Playfair Display;
+  width: 89%;
+  margin: auto;
+}
+
+.events-header{
+font-family: Playfair Display;
+font-weight: 400;
+font-style: Regular;
+font-size: 48px;
+line-height: 100%;
+letter-spacing: 0%;
+text-align: start;
+}
+.events-header.course{
+  text-align: right !important;
+}
+.events-link {
+  display: block;
+  margin-left: auto;
+  text-decoration: none;
+  font-size: 16px;
+  font-family: "SF Pro", sans-serif;
+  font-weight: 400;
+  font-style: normal; 
+  line-height: 100%;
+  letter-spacing: 0;
+  width: 103px; 
+  height: 20px;
+  margin-bottom: 20px;
+  opacity: 1;
+}
+.events-link.course{
+  margin-left: 0 !important;
+  text-align: left !important;
+}
+
+.home-events-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding-bottom: 10px;
+  margin-left: auto;
+  margin-right: auto;
+
+  /* Scroll bar nazik olsun */
+  scrollbar-width: thin;
+
+  /* Firefox üçün scroll bar rəngləri:
+     thumb = qara, track = açıq boz */
+  scrollbar-color: black #ddd;
+}
+
+/* Chrome, Safari, Edge üçün scroll bar */
+.home-events-scroll::-webkit-scrollbar {
+  height: 4px;              /* nazik scroll */
+}
+
+.home-events-scroll::-webkit-scrollbar-track {
+  background: #ddd;         /* açıq boz fon */
+}
+
+.home-events-scroll::-webkit-scrollbar-thumb {
+  background-color: black;  /* qara scroll bar */
+  border-radius: 3px;
+  transition: background-color 0.3s;
+}
+
+.home-events-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: black;  /* hover zamanı da qara qalır */
+}
+
+
+
+
+.about-container {
+  padding: 20px;
+  width: 90%;
+  margin: 50px auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.about-title {
+  text-align: left;
+  margin-bottom: 40px;
+  font-family: Playfair Display;
+font-weight: 400;
+font-style: Regular;
+font-size: 48px;
+line-height: 100%;
+letter-spacing: 0%;
+
+}
+
+.about-content {
+width: 50%;
+display: flex;
+  flex-direction: column;    /* elementləri yuxarıdan aşağı düzür */
+  justify-content: center;   /* şaquli ortalama */
+  align-items: center;       /* üfüqi ortalama (əgər istəyirsənsə) */
+  height: 100vh;             /* konteynerin hündürlüyü (və ya uyğun bir dəyər) */
+  text-align: center; 
+}
+
+.about-description {
+  flex: 1;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.5;
+  font-family: SF Pro;
+font-weight: 400;
+font-style: Regular;
+font-size: 24px;
+line-height: 100%;
+letter-spacing: 0%;
+vertical-align: middle;
+height: 280px;
+}
+
+.about-container img {
+  width: 40%;
+  height: 509px;
+  border-radius: 8px;
+  display: block;
+}
+
+
+/* Ana konteyner */
+.gallery-container {
+  position: relative;
+ max-height: 550px;
+  overflow: hidden;
+  padding-bottom: 80px;
+  background: white;
+  transition: max-height 0.5s ease;
+  width: 90%;
+  margin: auto;
+}
+
+.gallery-container.expanded {
+  max-height: none;
+  overflow: visible;
+}
+
+/* Qalereya grid strukturu */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4x ölçü sistemi */
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Şəkil qutusu */
+.image-box {
+  height: 250px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 1-ci və 3-cü sətir: x, x, 2x */
+.layout-a:nth-child(3n+1) { grid-column: span 1; }
+.layout-a:nth-child(3n+2) { grid-column: span 1; }
+.layout-a:nth-child(3n+3) { grid-column: span 2; }
+
+/* 2-ci və 4-cü sətir: 2x, x, x */
+.layout-b:nth-child(3n+1) { grid-column: span 2; }
+.layout-b:nth-child(3n+2) { grid-column: span 1; }
+.layout-b:nth-child(3n+3) { grid-column: span 1; }
+
+/* Fade effekti */
+.fade-overlay {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%; /* Alt yarısını fade edəcək */
+  background: linear-gradient(to bottom, rgba(255,255,255,0), white);
+  pointer-events: none;
+  z-index: 2;
+}
+
+
+/* "Daha çox" düyməsi */
+.more-button {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border: 1px solid #ccc;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 3;
+  transition: background 0.3s;
+}
+
+.more-button:hover {
+  background: #f0f0f0;
+}
+
+/* 🔻 Smartfonlar: 1 sütun */
+@media (max-width: 500px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Hamı 1x olacaq */
+  .layout-a:nth-child(3n+1),
+  .layout-a:nth-child(3n+2),
+  .layout-a:nth-child(3n+3),
+  .layout-b:nth-child(3n+1),
+  .layout-b:nth-child(3n+2),
+  .layout-b:nth-child(3n+3) {
+    grid-column: span 1;
+  }
+}
+
+/* 🔸 Plansetlər: 2 sütun */
+@media (min-width: 501px) and (max-width: 800px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* layout-a: x, x, (2x → span 2) */
+  .layout-a:nth-child(3n+1),
+  .layout-a:nth-child(3n+2) {
+    grid-column: span 1;
+  }
+
+  .layout-a:nth-child(3n+3) {
+    grid-column: span 2;
+  }
+
+  /* layout-b: (2x → span 2), x, x */
+  .layout-b:nth-child(3n+1) {
+    grid-column: span 2;
+  }
+
+  .layout-b:nth-child(3n+2),
+  .layout-b:nth-child(3n+3) {
+    grid-column: span 1;
+  }
+}

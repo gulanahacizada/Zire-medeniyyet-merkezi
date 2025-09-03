@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+.event-card {
+  /* min-width: 285px; */
+  background-color: #fff;
+height: 470px;
+gap: 10px;
+ flex: 0 0 25%;
+  min-width: 25%;
+  box-sizing: border-box;
+}
+
+.event-image {
+  width: 100%;
+  height: 60%;
+  border-radius: 26px;
+}
+
+.event-name {
+  font-family: Playfair Display;
+font-weight: 400;
+font-style: Regular;
+font-size: 18px;
+line-height: 100%;
+letter-spacing: 0%;
+
+}
+
+.event-info {
+  font-weight: 400;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.4; /* daha rahat oxunur */
+  letter-spacing: 0;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+
+  max-width: 300px;
+}
+
+
+
+
+.event-datetime {
+  font-family: Inter;
+font-weight: 400px;
+font-style: Regular;
+font-size: 10px;
+line-height: 100%;
+letter-spacing: 0%;
+text-align: right;
+
+}
+
+.event-button {
+  width: 40%;
+height: 40px;
+opacity: 1 px;
+gap: 10px;
+border-radius: 8px;
+border-width: 1px;
+padding-top: 11px;
+padding-right: 20px;
+padding-bottom: 11px;
+padding-left: 20px;
+}
+
+@media (max-width: 850px) and (min-width: 650px) {
+  .event-card {
+    flex: 0 0 33.33%;
+    min-width: 33.33%;
+  }
+}
+
+/* Smartfon (350px – 479px): 2 kart */
+@media (max-width: 649px) and (min-width: 500px) {
+  .event-card {
+    flex: 0 0 50%;
+    min-width: 50%;
+  }
+}
+@media (max-width: 499px) and (min-width: 300px) {
+  .event-card {
+    flex: 0 0 100%;
+    min-width: 100%;
+  }
+}
